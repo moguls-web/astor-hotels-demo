@@ -116,7 +116,7 @@ const ICONS = {
 };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS.heart}</svg>`;
 
-const homeBooking = Booking($('#homeBooking'));
+const homeBooking = PAGE === 'home' ? Booking($('#homeBooking')) : null;
 let current = { booking: homeBooking };
 
 /* ───────── Header: Destinations menu and mobile drawer ───────── */
@@ -124,8 +124,8 @@ let current = { booking: homeBooking };
   const head = $('.site-header'), li = $('.has-mega'), trig = $('.nav-trigger'), mega = $('#mega');
   const first = HOTELS[CITIES[0][1][0]];
   mega.innerHTML = CITIES.map(([city, list]) => `<div><h4><small class="label">${count(city)}</small>${city}</h4><ul>${list.map(k =>
-    `<li><a href="#${k}" data-img="${HOTELS[k].card}" data-cap="${full(HOTELS[k])}">${full(HOTELS[k])}<small>${HOTELS[k].place}</small></a></li>`).join('')}</ul>
-    ${city === 'Goa' ? '<a class="link" href="#goa" data-img="vagator-sunset" data-cap="Goa">Discover Goa</a>' : ''}</div>`).join('') +
+    `<li><a href="${go(k)}" data-img="${HOTELS[k].card}" data-cap="${full(HOTELS[k])}">${full(HOTELS[k])}<small>${HOTELS[k].place}</small></a></li>`).join('')}</ul>
+    ${city === 'Goa' ? `<a class="link" href="${go('goa')}" data-img="vagator-sunset" data-cap="Goa">Discover Goa</a>` : ''}</div>`).join('') +
     `<div class="mega-preview"><img id="megaImg" src="${img(first.card)}" alt=""><p id="megaCap">${full(first)}</p></div>`;
   const preview = e => { const a = e.target.closest('[data-img]'); if (a) { $('#megaImg').src = img(a.dataset.img); $('#megaCap').textContent = a.dataset.cap; } };
   mega.addEventListener('mouseover', preview); mega.addEventListener('focusin', preview);
@@ -138,9 +138,9 @@ let current = { booking: homeBooking };
   document.addEventListener('pointerdown', e => { if (!li.contains(e.target)) set(false); });
 
   const drawer = $('#drawer'), mbtn = $('.menu-btn');
-  drawer.innerHTML = `<div class="drawer-top"><img src="assets/img/astor-wordmark-dark.png" alt="The Astor"><button type="button" class="link" data-close>Close</button></div>` +
-    CITIES.map(([city, list]) => `<h4 class="label">${city}</h4><ul>${list.map(k => `<li><a href="#${k}">${full(HOTELS[k])}</a></li>`).join('')}${city === 'Goa' ? '<li><a href="#goa">Discover Goa</a></li>' : ''}</ul>`).join('') +
-    `<h4 class="label">Explore</h4><ul><li><a href="#hotels">Hotels</a></li><li><a href="#experiences">Dining and experiences</a></li><li><a href="#story">Archer Hospitality</a></li><li><a href="#contact">Contact</a></li></ul>
+  drawer.innerHTML = `<div class="drawer-top"><img src="${ROOT}assets/img/astor-wordmark-dark.png" alt="The Astor"><button type="button" class="link" data-close>Close</button></div>` +
+    CITIES.map(([city, list]) => `<h4 class="label">${city}</h4><ul>${list.map(k => `<li><a href="${go(k)}">${full(HOTELS[k])}</a></li>`).join('')}${city === 'Goa' ? `<li><a href="${go('goa')}">Discover Goa</a></li>` : ''}</ul>`).join('') +
+    `<h4 class="label">Explore</h4><ul><li><a href="${homeLink('hotels')}">Hotels</a></li><li><a href="${homeLink('experiences')}">Dining</a></li><li><a href="${homeLink('story')}">Archer Hospitality</a></li><li><a href="#contact">Contact</a></li></ul>
     <a class="btn" href="#top" data-focus-booking>Check rates</a>`;
   function closeDrawer() { drawer.hidden = true; mbtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
   mbtn.addEventListener('click', () => { drawer.hidden = false; mbtn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; });
@@ -149,37 +149,38 @@ let current = { booking: homeBooking };
 
 /* ───────── Hero slideshow ───────── */
 (function hero() {
+  if (PAGE !== 'home') return;
   const frame = $('.hero-frame'), order = ['astor-kolkata', 'astor-goa', 'doubletree-agra', 'casa-anjuna', 'casa-vagator'];
   const DUR = 6500, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0, elapsed = 0, last = performance.now(), hover = false;
-  frame.innerHTML = order.map((k, n) => { const h = HOTELS[k]; return `<a class="slide${n ? '' : ' on'}" href="#${k}" aria-label="${full(h)}" ${n ? 'tabindex="-1"' : ''}>
+  frame.innerHTML = order.map((k, n) => { const h = HOTELS[k]; return `<a class="slide${n ? '' : ' on'}" href="${go(k)}" aria-label="${full(h)}" ${n ? 'tabindex="-1"' : ''}>
     <img src="${img(h.hero)}" alt="" ${n ? 'loading="lazy"' : ''}><span class="slide-cap"><small>${h.place}</small><b>${full(h)}</b><i>${h.tagline}</i></span></a>`; }).join('') +
     `<div class="hero-ctrl"><span id="heroCount"></span><button type="button" class="arrow prev" aria-label="Previous hotel"></button><button type="button" class="arrow next" aria-label="Next hotel"></button></div><div class="hero-bar"></div>`;
   const slides = $$('.slide', frame), bar = $('.hero-bar', frame);
-  function go(n) {
+  function goSlide(n) {
     i = (n + slides.length) % slides.length; elapsed = 0;
     slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.tabIndex = k === i ? 0 : -1; });
     $('#heroCount').textContent = `${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
   }
-  $('.prev', frame).addEventListener('click', () => go(i - 1)); $('.next', frame).addEventListener('click', () => go(i + 1));
+  $('.prev', frame).addEventListener('click', () => goSlide(i - 1)); $('.next', frame).addEventListener('click', () => goSlide(i + 1));
   frame.addEventListener('pointerenter', () => hover = true); frame.addEventListener('pointerleave', () => hover = false);
   (function tick(now) {
     const dt = now - last; last = now;
     const paused = reduce || hover || homeBooking.isOpen() || document.hidden || document.body.dataset.view !== 'home' || scrollY > innerHeight * .7;
     if (!paused) elapsed += Math.min(dt, 100);
-    if (elapsed >= DUR) go(i + 1);
+    if (elapsed >= DUR) goSlide(i + 1);
     bar.style.width = Math.min(100, elapsed / DUR * 100) + '%';
     requestAnimationFrame(tick);
   })(last);
-  go(0);
+  goSlide(0);
 })();
 
 /* ───────── Shared pieces ───────── */
 function card(k) {
   const h = HOTELS[k];
-  return `<article class="hcard"><a class="hcard-img" href="#${k}" aria-label="${full(h)}"><img src="${img(h.card)}" alt="${full(h)}" loading="lazy"></a>
+  return `<article class="hcard"><a class="hcard-img" href="${go(k)}" aria-label="${full(h)}"><img src="${img(h.card)}" alt="${full(h)}" loading="lazy"></a>
     <p class="label">${h.place}</p><h3 class="h3">${full(h)}</h3><p>${h.blurb}</p>
-    <div class="hcard-links"><a class="link" href="#${k}">Discover</a><a class="link" href="#top" data-book="${k}">Check rates</a></div></article>`;
+    <div class="hcard-links"><a class="link" href="${go(k)}">Discover</a><a class="link" href="${go(k)}" data-book="${k}">Check rates</a></div></article>`;
 }
 function railNav(scope) {
   const rail = $('.rail', scope), prev = $('.rail-nav .prev', scope), next = $('.rail-nav .next', scope);
@@ -194,6 +195,7 @@ const head = (label, title, intro, center = true) => `<div class="sec-head${cent
 
 /* ───────── Home sections ───────── */
 (function hotels() {
+  if (PAGE !== 'home') return;
   const box = $('.filters'), rail = $('#hotelRail'), upd = railNav($('#hotels'));
   box.innerHTML = ['All', ...CITIES.map(c => c[0])].map(c => `<button type="button" role="tab" data-city="${c}">${c}</button>`).join('');
   function pick(city) {
@@ -206,19 +208,19 @@ const head = (label, title, intro, center = true) => `<div class="sec-head${cent
 })();
 
 const DESTS = [
-  ['Kolkata', 'kol-facade', 'A Heritage <i>Landmark</i> Since 1905', '#astor-kolkata', 'On Shakespeare Sarani, steps from Park Street, with kebabs, cocktails and the city’s underground nightlife under one roof.'],
-  ['Goa', 'vagator-sunset', 'Three <i>Moods</i> of the Coast', '#goa', 'Fun in Vagator, laze in Anjuna, explore from Candolim. Three distinctive stays along the North Goa coast.'],
-  ['Agra', 'agra-hero', 'Minutes from the <i>Taj Mahal</i>', '#doubletree-agra', 'A stay within sight of the monument, with an outdoor pool, a relaxed bar, and a ballroom and lawns made for celebrations.']
+  ['Kolkata', 'kol-facade', 'A Heritage <i>Landmark</i> Since 1905', 'astor-kolkata', 'On Shakespeare Sarani, steps from Park Street, with kebabs, cocktails and the city’s underground nightlife under one roof.'],
+  ['Goa', 'vagator-sunset', 'Three <i>Moods</i> of the Coast', 'goa', 'Fun in Vagator, laze in Anjuna, explore from Candolim. Three distinctive stays along the North Goa coast.'],
+  ['Agra', 'agra-hero', 'Minutes from the <i>Taj Mahal</i>', 'doubletree-agra', 'A stay within sight of the monument, with an outdoor pool, a relaxed bar, and a ballroom and lawns made for celebrations.']
 ];
-$('#destSplits').innerHTML = DESTS.map(([city, pic, title, href, text], n) =>
-  `<article class="split rv${n % 2 ? ' flip' : ''}"><a class="split-img" href="${href}" aria-label="${city}"><img src="${img(pic)}" alt="" loading="lazy"></a>
-  <div class="split-copy"><p class="label">${city} · ${count(city)}</p><h3 class="h2">${title}</h3><p>${text}</p><a class="link" href="${href}">Explore ${city}</a></div></article>`).join('');
+if (PAGE === 'home') $('#destSplits').innerHTML = DESTS.map(([city, pic, title, href, text], n) =>
+  `<article class="split rv${n % 2 ? ' flip' : ''}"><a class="split-img" href="${go(href)}" aria-label="${city}"><img src="${img(pic)}" alt="" loading="lazy"></a>
+  <div class="split-copy"><p class="label">${city} · ${count(city)}</p><h3 class="h2">${title}</h3><p>${text}</p><a class="link" href="${go(href)}">Explore ${city}</a></div></article>`).join('');
 
 /* Photo drift: slow continuous glide, pauses on hover, drag or swipe, arrows step one photo */
 (function drift() {
   const track = $('#driftTrack'); if (!track) return;
   const view = track.parentElement, sec = view.parentElement;
-  const item = ([pic, k, alt, shape]) => `<li class="drift-item ${shape}"><a href="#${k}" draggable="false"><img src="${img(pic)}" alt="${esc(alt)}" loading="lazy" draggable="false"><span class="drift-cap label">${full(HOTELS[k])}</span></a></li>`;
+  const item = ([pic, k, alt, shape]) => `<li class="drift-item ${shape}"><a href="${go(k)}" draggable="false"><img src="${img(pic)}" alt="${esc(alt)}" loading="lazy" draggable="false"><span class="drift-cap label">${full(HOTELS[k])}</span></a></li>`;
   track.innerHTML = DRIFT.map(item).join('') + DRIFT.map(item).join('').replace(/<li /g, '<li aria-hidden="true" ');
   $$('li[aria-hidden] a', track).forEach(a => a.tabIndex = -1);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -242,12 +244,12 @@ $('#destSplits').innerHTML = DESTS.map(([city, pic, title, href, text], n) =>
   $('.drift-nav .prev', sec).addEventListener('click', () => nudge(-1)); $('.drift-nav .next', sec).addEventListener('click', () => nudge(1));
 })();
 
-$('#tasteRail').innerHTML = TASTES.map(([pic, name, line, k]) =>
-  `<a class="tcard" href="#${k}" data-jump-after="dine"><div class="tcard-img"><img src="${img(pic)}" alt="${esc(name)}" loading="lazy"></div><h3 class="h3">${name}</h3><p class="label">${line}</p></a>`).join('');
-railNav($('#experiences'));
+if (PAGE === 'home') $('#tasteRail').innerHTML = TASTES.map(([pic, name, line, k]) =>
+  `<a class="tcard" href="${go(k)}#dine"><div class="tcard-img"><img src="${img(pic)}" alt="${esc(name)}" loading="lazy"></div><h3 class="h3">${name}</h3><p class="label">${line}</p></a>`).join('');
+if (PAGE === 'home') railNav($('#experiences'));
 
-$('#timeline').innerHTML = TIMELINE.map(([y, t]) => `<li class="rv"><b>${y}</b><span>${t}</span></li>`).join('');
-$('#footerDest').innerHTML = CITIES.map(([city, list]) => `<div><h5>${city}</h5><ul>${list.map(k => `<li><a href="#${k}">${full(HOTELS[k])}</a></li>`).join('')}</ul></div>`).join('');
+if (PAGE === 'home') $('#timeline').innerHTML = TIMELINE.map(([y, t]) => `<li class="rv"><b>${y}</b><span>${t}</span></li>`).join('');
+$('#footerDest').innerHTML = CITIES.map(([city, list]) => `<div><h5>${city}</h5><ul>${list.map(k => `<li><a href="${go(k)}">${full(HOTELS[k])}</a></li>`).join('')}</ul></div>`).join('');
 
 /* ───────── Hotel page sections ───────── */
 const pageTop = (back, backHref, label, title, sub, pic, alt) => `
@@ -325,7 +327,7 @@ function experiencesHTML(h) {
     <p class="fine center" style="margin-top:34px"><span class="xcards-tip">Hover or tap a mood to see what’s on. </span>${E.note}</p></section>`;
 }
 
-const picon = ic => ic.startsWith('ic-') ? `<img src="assets/img/${ic}.png" alt="" width="64" height="64">` : icon(ic);
+const picon = ic => ic.startsWith('ic-') ? `<img src="${ROOT}assets/img/${ic}.png" alt="" width="64" height="64">` : icon(ic);
 
 function promisesHTML(h) {
   const P = h.promises; if (!P) return '';
@@ -339,7 +341,7 @@ function recognitionHTML(R) {
   return `<section class="recog" id="recognition"><div class="sec-head center rv"><div><p class="label">${R.label}</p><h2 class="h2">${R.title}</h2><p class="lede">${R.sub}</p></div></div>
     <div class="awards-row">${R.awards.map(([pic, t, s]) => `<figure class="award rv"><div class="award-frame"><img src="${img(pic)}" alt="${esc(t)}" loading="lazy"></div>
       <figcaption><b>${t}</b><span>${s}</span></figcaption></figure>`).join('')}</div>
-    <div class="logo-strip rv" aria-label="Press and guest recognition"><div class="logo-track">${[...R.logos, ...R.logos].map(([pic, alt], i) => `<img src="assets/img/${pic}.png" alt="${i < R.logos.length ? esc(alt) : ''}" ${i >= R.logos.length ? 'aria-hidden="true"' : ''} loading="lazy">`).join('')}</div></div>
+    <div class="logo-strip rv" aria-label="Press and guest recognition"><div class="logo-track">${[...R.logos, ...R.logos].map(([pic, alt], i) => `<img src="${ROOT}assets/img/${pic}.png" alt="${i < R.logos.length ? esc(alt) : ''}" ${i >= R.logos.length ? 'aria-hidden="true"' : ''} loading="lazy">`).join('')}</div></div>
     <p class="recog-years rv">${R.years}</p></section>`;
 }
 
@@ -379,7 +381,7 @@ function propertyHTML(k) {
   const nav = [['overview', 'Overview'], h.promises && ['promises', 'Promises'], h.rooms && ['stay', h.rooms.list.every(r => r.imgs) && k === 'astor-goa' ? 'Suites' : 'Rooms'], h.dining && ['dine', 'Dining'],
     h.spaces && ['spaces', h.spaces.label.split(' ')[0] === 'Celebrations' ? 'Events' : h.spaces.label], h.experiences && ['experiences-p', 'Experiences'],
     ['location', 'Location']].filter(Boolean);
-  return pageTop('All hotels', '#hotels', h.place, full(h), h.tagline, h.hero, full(h)) + (h.noSubnav ? '' : subnav(nav)) +
+  return pageTop('All hotels', homeLink('hotels'), h.place, full(h), h.tagline, h.hero, full(h)) + (h.noSubnav ? '' : subnav(nav)) +
     overviewHTML(h) + roomsHTML(k, h) + diningHTML(h) + spacesHTML(h) + experiencesHTML(h) + proofHTML(h) + faqHTML(h) + locationHTML(h) +
     moreRail('More Astor <i>Hotels</i>', ORDER.filter(x => x !== k));
 }
@@ -449,9 +451,9 @@ const MOODS = [
 ];
 function goaHTML() {
   const goa = CITIES.find(c => c[0] === 'Goa')[1];
-  return pageTop('All destinations', '#destinations', 'Goa · Three hotels', 'Discover Your <i>Kind</i> of Goa', 'Fun in Vagator, laze in Anjuna, explore from Candolim', 'vagator-sunset', 'Sunset over the Arabian Sea at Vagator') + `
+  return pageTop('All destinations', homeLink('destinations'), 'Goa · Three hotels', 'Discover Your <i>Kind</i> of Goa', 'Fun in Vagator, laze in Anjuna, explore from Candolim', 'vagator-sunset', 'Sunset over the Arabian Sea at Vagator') + `
   <section class="sec">${head('Three distinctive moods', 'One Astor <i>Experience</i>', 'Three hotels along the North Goa coast, each with its own rhythm, and the same Astor hospitality throughout.')}
-    <div class="moods">${MOODS.map(([k, pic, text]) => `<a class="mood rv" href="#${k}"><div class="mood-img"><img src="${img(pic)}" alt="" loading="lazy"><b>${HOTELS[k].mood}</b></div>
+    <div class="moods">${MOODS.map(([k, pic, text]) => `<a class="mood rv" href="${go(k)}"><div class="mood-img"><img src="${img(pic)}" alt="" loading="lazy"><b>${HOTELS[k].mood}</b></div>
       <h3 class="h3">${full(HOTELS[k])}</h3><p>${text}</p><span class="link">Explore ${HOTELS[k].place.split(',')[0]}</span></a>`).join('')}</div></section>
   <section class="sec band"><div class="sec-head center rv"><div><p class="label">Astor Promises</p><h2 class="h2">More Than a Stay. A Little <i>Extra</i> to Enjoy.</h2></div></div>
     <div class="promise-cols">${goa.map(k => `<div class="rv"><h3 class="h3">${full(HOTELS[k])}</h3><ul class="picons small">${HOTELS[k].promises.items.map(([ic, t]) => `<li>${icon({'ic-breakfast':'clock','ic-minibar':'glass','ic-beach':'beach','ic-guest':'guest'}[ic] || ic)}<span>${t}</span></li>`).join('')}</ul></div>`).join('')}</div>
@@ -471,22 +473,24 @@ function jump(id) {
 }
 
 function route() {
-  const m = location.hash.match(/^#\/?([\w-]+)$/), goa = !!m && m[1] === 'goa', k = m && HOTELS[m[1]] ? m[1] : null;
-  const home = $('#home'), prop = $('#property');
-  if (k || goa) {
-    prop.innerHTML = goa ? goaHTML() : propertyHTML(k); home.hidden = true; prop.hidden = false; document.body.dataset.view = 'property';
-    current = { booking: Booking($('.caw', prop), goa ? {} : { dest: k }) };
-    $$('.rail', prop).forEach(r => railNav(r.parentElement));
-    document.title = `${goa ? 'Goa' : full(HOTELS[k])} | Astor Hotels`;
-    utilPhone(goa ? HOTELS['astor-goa'] : HOTELS[k]);
-    scrollTo({ top: 0, behavior: 'instant' });
-    if (pendingJump) { const id = pendingJump; pendingJump = null; setTimeout(() => jump(id), 120); }
+  if (PAGE === 'home') {
+    /* old #hotel links (e.g. #casa-anjuna) now live at their own URL */
+    const m = location.hash.match(/^#\/?([\w-]+)$/);
+    if (m && (HOTELS[m[1]] || m[1] === 'goa')) { location.replace(go(m[1])); return; }
+    document.body.dataset.view = 'home'; current = { booking: homeBooking };
   } else {
-    const was = document.body.dataset.view === 'property';
-    home.hidden = false; prop.hidden = true; prop.innerHTML = ''; document.body.dataset.view = 'home';
-    utilPhone(null);
-    current = { booking: homeBooking }; document.title = 'Astor Hotels | Archer Hospitality | Kolkata, Goa, Agra';
-    if (was) { const t = document.getElementById(location.hash.slice(1)); t && t.id !== 'top' ? t.scrollIntoView({ behavior: 'instant' }) : scrollTo({ top: 0, behavior: 'instant' }); }
+    const prop = $('#property'), goa = PAGE === 'goa';
+    prop.innerHTML = goa ? goaHTML() : propertyHTML(PAGE); prop.hidden = false; document.body.dataset.view = 'property';
+    current = { booking: Booking($('.caw', prop), goa ? {} : { dest: PAGE }) };
+    $$('.rail', prop).forEach(r => railNav(r.parentElement));
+    /* header and footer links that point at homepage sections */
+    $$('.site-header a[href^="#"], .footer a[href^="#"]').forEach(a => {
+      const id = a.getAttribute('href').slice(1);
+      if (!a.hasAttribute('data-focus-booking') && id !== 'contact') a.setAttribute('href', id === 'top' || !id ? ROOT : ROOT + '#' + id);
+    });
+    const id = location.hash.slice(1);
+    if (id === 'book') setTimeout(() => { current.booking.root.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => current.booking.nudge(), 450); }, 200);
+    else if (id && document.getElementById(id)) setTimeout(() => jump(id), 200);
   }
   reveal(); onScroll();
   $$('.countup').forEach(el => cio.observe(el));
@@ -507,21 +511,21 @@ function onScroll() {
   btns.forEach(b => { const t = document.getElementById(b.dataset.jump); if (t && t.getBoundingClientRect().top - off <= 0) on = b; });
   btns.forEach(b => b.classList.toggle('on', b === on));
 }
-addEventListener('hashchange', route); addEventListener('scroll', onScroll, { passive: true });
+addEventListener('scroll', onScroll, { passive: true });
 
 document.addEventListener('click', e => {
   const j = e.target.closest('[data-jump]'); if (j) { jump(j.dataset.jump); return; }
   const r = e.target.closest('[data-room]'); if (r) { openRoom(r.dataset.room); return; }
-  const lb = e.target.closest('[data-lb]'); if (lb) { const k = location.hash.slice(1).replace(/^\//, ''); openLightbox(HOTELS[k].gallery, +lb.dataset.lb); return; }
+  const lb = e.target.closest('[data-lb]'); if (lb) { openLightbox(HOTELS[PAGE].gallery, +lb.dataset.lb); return; }
   const xc = e.target.closest('.xcard'); if (xc) { toggleX(xc); return; }
   if (!e.target.closest('.xcard')) $$('.xcard.on').forEach(o => toggleX(o, false));
   const pn = e.target.closest('.panel'); if (pn) { panelOn(pn); return; }
-  const ja = e.target.closest('[data-jump-after]'); if (ja) pendingJump = ja.dataset.jumpAfter;
   const fb = e.target.closest('[data-focus-booking]'), bk = e.target.closest('[data-book]');
   if (!fb && !bk) return;
   e.preventDefault();
-  if (bk) { homeBooking.setDest(bk.dataset.book); if (document.body.dataset.view !== 'home') { location.hash = '#top'; } }
-  const b = bk ? homeBooking : current.booking;
+  if (bk && PAGE !== 'home' && bk.dataset.book !== PAGE) { location.href = go(bk.dataset.book) + '#book'; return; }
+  if (bk && PAGE === 'home') homeBooking.setDest(bk.dataset.book);
+  const b = bk && PAGE === 'home' ? homeBooking : current.booking;
   setTimeout(() => { b.root.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => b.nudge() || $('.caw-submit', b.root).focus(), 450); }, bk ? 60 : 0);
 });
 

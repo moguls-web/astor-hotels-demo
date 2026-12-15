@@ -1,7 +1,12 @@
 /* Astor Hotels content.
    Sources: astorgoa.com and astorkolkata.com (text and photography, December 2026);
    Casa Anjuna, Casa Vagator and DoubleTree Agra from the client factsheet used in the first draft. */
-const img = n => `assets/img/${n}.webp`;
+/* Page context: every page sets <body data-page="..." data-root="...">. data-root is the path back to the site root. */
+const ROOT = document.body.dataset.root || '';
+const PAGE = document.body.dataset.page || 'home';
+const img = n => `${ROOT}assets/img/${n}.webp`;
+const go = k => `${ROOT}${k}/`;               /* page URL, e.g. casa-anjuna/ */
+const homeLink = id => `${ROOT}#${id}`;       /* a section of the homepage */
 
 const GOA_RES = { phone: ['+91 832 6750 000', '+91 90280 59400'], email: 'reservations@astorgoa.com', whatsapp: '919028059400' };
 

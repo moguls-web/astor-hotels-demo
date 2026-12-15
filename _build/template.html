@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astor Hotels | Archer Hospitality | Agra, Goa, Kolkata</title>
+<meta name="claude:search" content="A luxury hotel group website for Astor Hotels by Archer Hospitality, with hotel pages for Kolkata, Goa and Agra. Calm cream design with full-width photography, room galleries, dining, amenities and a booking bar. Resembles Aman and Four Seasons hotel websites.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Astor Hotels by Archer Hospitality. Boutique and heritage stays in Kolkata, Goa and Agra: The Astor Kolkata, The Astor Goa, Casa Anjuna, Casa Vagator and DoubleTree by Hilton Agra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/kolkata-hero.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home" data-view="home">
+
+<a class="skip label" href="#hotels">Skip to hotels</a>
+
+
+<header class="site-header">
+  <div class="bar">
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="drawer"><i></i><span>Menu</span></button>
+    <ul class="nav nav-left">
+      <li class="has-mega">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega">Destinations</button>
+        <div class="mega" id="mega"></div>
+      </li>
+      <li><a href="#hotels">Hotels</a></li>
+      <li><a href="#experiences">Dining</a></li>
+    </ul>
+    <a class="logo" href="#top" aria-label="Astor Hotels home"><img src="assets/img/astor-wordmark-dark.png" alt="The Astor"><span>Hotels</span></a>
+    <ul class="nav nav-right">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn" href="#top" data-focus-booking>Check rates</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden></div>
+
+<!-- ───────────── HOME ───────────── -->
+<div id="home">
+  <section class="hero" id="top">
+    <div class="hero-frame"></div>
+  </section>
+  <div class="booking"><form class="caw" id="homeBooking" aria-label="Check rates"></form></div>
+
+  <main>
+    <section class="intro">
+      <p class="label rv">Astor Hotels · An Archer Hospitality company</p>
+      <h1 class="h2 rv">Three Destinations, Five Hotels, and One <i>Spirit</i> of Old-World Charm and New-Age Luxury.</h1>
+      <p class="rv">A heritage landmark in the heart of Kolkata, three moods of the Goan coast, and a stay minutes from the Taj Mahal in Agra.</p>
+      <ul class="stats rv">
+        <li><b>1905</b><span class="label">Our Kolkata landmark</span></li>
+        <li><b>3</b><span class="label">Destinations</span></li>
+        <li><b>5</b><span class="label">Hotels</span></li>
+      </ul>
+    </section>
+
+    <section class="drift" aria-label="A glimpse of Astor Hotels">
+      <div class="drift-view"><ul class="drift-track" id="driftTrack"></ul></div>
+      <div class="drift-nav"><button type="button" class="arrow prev" aria-label="Previous photo"></button><button type="button" class="arrow next" aria-label="Next photo"></button></div>
+    </section>
+
+    <section class="hotels" id="hotels">
+      <div class="sec-head rv">
+        <div><p class="label">The hotels</p><h2 class="h2">Find Your <i>Stay</i></h2></div>
+        <div class="filters" role="tablist" aria-label="Filter hotels by city"></div>
+      </div>
+      <div class="rail" id="hotelRail"></div>
+      <div class="rail-nav"><button type="button" class="arrow prev" aria-label="Previous hotels"></button><button type="button" class="arrow next" aria-label="More hotels"></button></div>
+    </section>
+
+    <section class="sec" id="destinations">
+      <div class="sec-head center rv"><div><p class="label">Destinations</p><h2 class="h2">The Taj, the <i>Coast</i> and the City</h2></div></div>
+      <div class="splits" id="destSplits"></div>
+    </section>
+
+    <section class="sec band tastes" id="experiences">
+      <div class="sec-head rv"><div><p class="label">Dining</p><h2 class="h2">Signature <i>Tables</i> and Bars</h2></div>
+        <p class="lede-r">Legendary Kolkata kebabs, a Goan bakery that sells out by evening, and cocktails by the pool.</p></div>
+      <div class="rail" id="tasteRail"></div>
+      <div class="rail-nav"><button type="button" class="arrow prev" aria-label="Previous"></button><button type="button" class="arrow next" aria-label="More"></button></div>
+    </section>
+
+    <section class="sec story" id="story">
+      <div class="wrap story-grid">
+        <div class="rv"><img class="archer" src="assets/img/archer-logo.png" alt="Archer Hospitality" width="545" height="426"></div>
+        <div class="rv">
+          <p class="label">Our story</p>
+          <h2 class="h2">Where the Art of Hospitality Finds Its <i>Truest</i> Expression</h2>
+          <p>Archer Hospitality’s journey began in 1999 with The Astor Kolkata, a historic establishment built in 1905 and meticulously restored in 2012 to preserve its heritage while ushering in a new era of elegance.</p>
+          <p>Since then, Archer has partnered with Hilton to launch DoubleTree by Hilton in Agra, and taken its flagship brand, The Astor, to Goa. Our aim is simple: to uphold the legacy of iconic properties, breathe new life into their stories, and curate moments that stay with you.</p>
+        </div>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+  </main>
+</div>
+
+<!-- ───────────── HOTEL AND DESTINATION PAGES ───────────── -->
+<div id="property" hidden></div>
+
+<footer class="footer" id="contact">
+  <div class="footer-top">
+    <a class="logo" href="#top" aria-label="Astor Hotels home"><img src="assets/img/astor-wordmark-dark.png" alt="The Astor"><span>Hotels</span></a>
+    <p>Boutique and heritage stays in Kolkata, Goa and Agra.<br><span class="label">An Archer Hospitality company</span></p>
+  </div>
+  <div class="footer-cols">
+    <div class="footer-dest"><h4 class="label">Destinations</h4><div id="footerDest"></div></div>
+    <div>
+      <h4 class="label">Reservations</h4>
+      <ul>
+        <li><a href="tel:+918326750000">Goa&nbsp; +91 832 675 0000</a></li>
+        <li><a href="tel:+919028059400">Goa&nbsp; +91 902 805 9400</a></li>
+        <li><a href="tel:+919874440479">Kolkata&nbsp; +91 98744 40479</a></li>
+        <li><a href="mailto:fom@astorkolkata.com">fom@astorkolkata.com</a></li>
+        <li><a href="mailto:reservations@astorgoa.com">reservations@astorgoa.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="label">Explore</h4>
+      <ul>
+        <li><a href="#hotels">Hotels</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#experiences">Dining and experiences</a></li>
+        <li><a href="#story">Archer Hospitality</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="label">Follow</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/theastorcollection/" target="_blank" rel="noopener">@theastorcollection</a></li>
+        <li><a href="https://www.instagram.com/theastorgoa/" target="_blank" rel="noopener">@theastorgoa</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-legal">© 2026 Astor Hotels · Archer Hospitality</p>
+</footer>
+
+<script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>

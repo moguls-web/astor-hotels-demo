@@ -1,19 +1,18 @@
-<!doctype html>
-<html lang="en">
-<head>
+<!DOCTYPE html>
+<html lang="en" style=""><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Astor Hotels | Archer Hospitality | Agra, Goa, Kolkata</title>
+<title>Astor Hotels | Archer Hospitality | Kolkata, Goa, Agra</title>
 <meta name="claude:search" content="A luxury hotel group website for Astor Hotels by Archer Hospitality, with hotel pages for Kolkata, Goa and Agra. Calm cream design with full-width photography, room galleries, dining, amenities and a booking bar. Resembles Aman and Four Seasons hotel websites.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Astor Hotels by Archer Hospitality. Boutique and heritage stays in Kolkata, Goa and Agra: The Astor Kolkata, The Astor Goa, Casa Anjuna, Casa Vagator and DoubleTree by Hilton Agra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&amp;display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/kolkata-hero.webp">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-view="home">
+<body data-page="home" data-view="home">
 
 <a class="skip label" href="#hotels">Skip to hotels</a>
 
@@ -24,7 +23,10 @@
     <ul class="nav nav-left">
       <li class="has-mega">
         <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega">Destinations</button>
-        <div class="mega" id="mega"></div>
+        <div class="mega" id="mega"><div><h4><small class="label">One hotel</small>Kolkata</h4><ul><li><a href="astor-kolkata/" data-img="kolkata-hero" data-cap="The Astor Kolkata">The Astor Kolkata<small>Shakespeare Sarani, Kolkata</small></a></li></ul>
+    </div><div><h4><small class="label">Three hotels</small>Goa</h4><ul><li><a href="astor-goa/" data-img="all-hero" data-cap="The Astor Goa">The Astor Goa<small>Candolim, Goa</small></a></li><li><a href="casa-anjuna/" data-img="anjuna-gate" data-cap="Casa Anjuna by The Astor">Casa Anjuna by The Astor<small>Anjuna, Goa</small></a></li><li><a href="casa-vagator/" data-img="vagator-hero" data-cap="Casa Vagator by The Astor">Casa Vagator by The Astor<small>Vagator, Goa</small></a></li></ul>
+    <a class="link" href="goa/" data-img="vagator-sunset" data-cap="Goa">Discover Goa</a></div><div><h4><small class="label">One hotel</small>Agra</h4><ul><li><a href="doubletree-agra/" data-img="agra-hero" data-cap="DoubleTree by Hilton, Agra">DoubleTree by Hilton, Agra<small>Agra, Uttar Pradesh</small></a></li></ul>
+    </div><div class="mega-preview"><img id="megaImg" src="assets/img/kolkata-hero.webp" alt=""><p id="megaCap">The Astor Kolkata</p></div></div>
       </li>
       <li><a href="#hotels">Hotels</a></li>
       <li><a href="#experiences">Dining</a></li>
@@ -33,19 +35,25 @@
     <ul class="nav nav-right">
       <li><a href="#story">Our Story</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a class="btn" href="#top" data-focus-booking>Check rates</a></li>
+      <li><a class="btn" href="#top" data-focus-booking="">Check rates</a></li>
     </ul>
   </div>
 </header>
 
-<div class="drawer" id="drawer" hidden></div>
+<div class="drawer" id="drawer" hidden=""><div class="drawer-top"><img src="assets/img/astor-wordmark-dark.png" alt="The Astor"><button type="button" class="link" data-close="">Close</button></div><h4 class="label">Kolkata</h4><ul><li><a href="astor-kolkata/">The Astor Kolkata</a></li></ul><h4 class="label">Goa</h4><ul><li><a href="astor-goa/">The Astor Goa</a></li><li><a href="casa-anjuna/">Casa Anjuna by The Astor</a></li><li><a href="casa-vagator/">Casa Vagator by The Astor</a></li><li><a href="goa/">Discover Goa</a></li></ul><h4 class="label">Agra</h4><ul><li><a href="doubletree-agra/">DoubleTree by Hilton, Agra</a></li></ul><h4 class="label">Explore</h4><ul><li><a href="#hotels">Hotels</a></li><li><a href="#experiences">Dining</a></li><li><a href="#story">Archer Hospitality</a></li><li><a href="#contact">Contact</a></li></ul>
+    <a class="btn" href="#top" data-focus-booking="">Check rates</a></div>
 
 <!-- ───────────── HOME ───────────── -->
 <div id="home">
   <section class="hero" id="top">
-    <div class="hero-frame"></div>
+    <div class="hero-frame"><a class="slide on" href="astor-kolkata/" aria-label="The Astor Kolkata" tabindex="0">
+    <img src="assets/img/kol-facade.webp" alt=""><span class="slide-cap"><small>Shakespeare Sarani, Kolkata</small><b>The Astor Kolkata</b><i>A tryst with timeless luxury</i></span></a><a class="slide" href="astor-goa/" aria-label="The Astor Goa" tabindex="-1">
+    <img src="assets/img/goa-facade.webp" alt="" loading="lazy"><span class="slide-cap"><small>Candolim, Goa</small><b>The Astor Goa</b><i>Every stay, a suite stay</i></span></a><a class="slide" href="doubletree-agra/" aria-label="DoubleTree by Hilton, Agra" tabindex="-1">
+    <img src="assets/img/agra-hero.webp" alt="" loading="lazy"><span class="slide-cap"><small>Agra, Uttar Pradesh</small><b>DoubleTree by Hilton, Agra</b><i>Minutes from the Taj Mahal</i></span></a><a class="slide" href="casa-anjuna/" aria-label="Casa Anjuna by The Astor" tabindex="-1">
+    <img src="assets/img/anjuna-gate.webp" alt="" loading="lazy"><span class="slide-cap"><small>Anjuna, Goa</small><b>Casa Anjuna by The Astor</b><i>Goa’s laze escape</i></span></a><a class="slide" href="casa-vagator/" aria-label="Casa Vagator by The Astor" tabindex="-1">
+    <img src="assets/img/vagator-hero.webp" alt="" loading="lazy"><span class="slide-cap"><small>Vagator, Goa</small><b>Casa Vagator by The Astor</b><i>Goa’s fun, unleashed</i></span></a><div class="hero-ctrl"><span id="heroCount">01 / 05</span><button type="button" class="arrow prev" aria-label="Previous hotel"></button><button type="button" class="arrow next" aria-label="Next hotel"></button></div><div class="hero-bar" style=""></div></div>
   </section>
-  <div class="booking"><form class="caw" id="homeBooking" aria-label="Check rates"></form></div>
+  <div class="booking"><form class="caw" id="homeBooking" aria-label="Check rates"><div class="f" data-f="dest"><button type="button" class="f-btn" aria-haspopup="listbox" aria-expanded="false"><small>Destination</small><span>Find a hotel</span></button><div class="pop pop-dest" role="listbox" hidden=""></div></div><div class="f" data-f="dates"><button type="button" class="f-btn" aria-haspopup="dialog" aria-expanded="false"><small>Check in — Check out</small><span>Add dates</span></button><div class="pop pop-cal" hidden=""></div></div><div class="f" data-f="guests"><button type="button" class="f-btn" aria-haspopup="dialog" aria-expanded="false"><small>Guests</small><span>1 room, 2 adults</span></button><div class="pop pop-guests" hidden=""></div></div><button type="submit" class="caw-submit">Check rates</button><p class="caw-note" aria-live="polite"></p></form></div>
 
   <main>
     <section class="intro">
@@ -60,29 +68,42 @@
     </section>
 
     <section class="drift" aria-label="A glimpse of Astor Hotels">
-      <div class="drift-view"><ul class="drift-track" id="driftTrack"></ul></div>
+      <div class="drift-view"><ul class="drift-track" id="driftTrack" style=""><li class="drift-item sq"><a href="astor-kolkata/" draggable="false"><img src="assets/img/kolkata-hero.webp" alt="The red-brick facade of The Astor Kolkata on Shakespeare Sarani" loading="lazy" draggable="false"><span class="drift-cap label">The Astor Kolkata</span></a></li><li class="drift-item ls"><a href="astor-goa/" draggable="false"><img src="assets/img/goa-laze.webp" alt="Poolside cabanas at The Astor Goa" loading="lazy" draggable="false"><span class="drift-cap label">The Astor Goa</span></a></li><li class="drift-item sq"><a href="casa-anjuna/" draggable="false"><img src="assets/img/anjuna-pool.webp" alt="The garden pool at Casa Anjuna" loading="lazy" draggable="false"><span class="drift-cap label">Casa Anjuna by The Astor</span></a></li><li class="drift-item ls"><a href="casa-vagator/" draggable="false"><img src="assets/img/vagator-sunset.webp" alt="Sunset over the Arabian Sea from Vagator" loading="lazy" draggable="false"><span class="drift-cap label">Casa Vagator by The Astor</span></a></li><li class="drift-item sq"><a href="astor-goa/" draggable="false"><img src="assets/img/goa-ph-4.webp" alt="The living room of a penthouse at The Astor Goa" loading="lazy" draggable="false"><span class="drift-cap label">The Astor Goa</span></a></li><li class="drift-item ls"><a href="doubletree-agra/" draggable="false"><img src="assets/img/agra-lawn.webp" alt="The lawns at DoubleTree by Hilton, Agra" loading="lazy" draggable="false"><span class="drift-cap label">DoubleTree by Hilton, Agra</span></a></li><li class="drift-item sq"><a href="astor-kolkata/" draggable="false"><img src="assets/img/kol-deck88.webp" alt="Deck 88 in the evening at The Astor Kolkata" loading="lazy" draggable="false"><span class="drift-cap label">The Astor Kolkata</span></a></li><li class="drift-item ls"><a href="casa-vagator/" draggable="false"><img src="assets/img/vagator-pool2.webp" alt="The pool among the palms at Casa Vagator" loading="lazy" draggable="false"><span class="drift-cap label">Casa Vagator by The Astor</span></a></li><li class="drift-item sq"><a href="casa-anjuna/" draggable="false"><img src="assets/img/anjuna-room.webp" alt="A four-poster room at Casa Anjuna" loading="lazy" draggable="false"><span class="drift-cap label">Casa Anjuna by The Astor</span></a></li><li class="drift-item ls"><a href="astor-goa/" draggable="false"><img src="assets/img/goa-pool.webp" alt="The lap pool at The Astor Goa at dusk" loading="lazy" draggable="false"><span class="drift-cap label">The Astor Goa</span></a></li><li class="drift-item sq"><a href="doubletree-agra/" draggable="false"><img src="assets/img/agra-pool.webp" alt="The outdoor pool at DoubleTree by Hilton, Agra" loading="lazy" draggable="false"><span class="drift-cap label">DoubleTree by Hilton, Agra</span></a></li><li aria-hidden="true" class="drift-item sq"><a href="astor-kolkata/" draggable="false" tabindex="-1"><img src="assets/img/kolkata-hero.webp" alt="The red-brick facade of The Astor Kolkata on Shakespeare Sarani" loading="lazy" draggable="false"><span class="drift-cap label">The Astor Kolkata</span></a></li><li aria-hidden="true" class="drift-item ls"><a href="astor-goa/" draggable="false" tabindex="-1"><img src="assets/img/goa-laze.webp" alt="Poolside cabanas at The Astor Goa" loading="lazy" draggable="false"><span class="drift-cap label">The Astor Goa</span></a></li><li aria-hidden="true" class="drift-item sq"><a href="casa-anjuna/" draggable="false" tabindex="-1"><img src="assets/img/anjuna-pool.webp" alt="The garden pool at Casa Anjuna" loading="lazy" draggable="false"><span class="drift-cap label">Casa Anjuna by The Astor</span></a></li><li aria-hidden="true" class="drift-item ls"><a href="casa-vagator/" draggable="false" tabindex="-1"><img src="assets/img/vagator-sunset.webp" alt="Sunset over the Arabian Sea from Vagator" loading="lazy" draggable="false"><span class="drift-cap label">Casa Vagator by The Astor</span></a></li><li aria-hidden="true" class="drift-item sq"><a href="astor-goa/" draggable="false" tabindex="-1"><img src="assets/img/goa-ph-4.webp" alt="The living room of a penthouse at The Astor Goa" loading="lazy" draggable="false"><span class="drift-cap label">The Astor Goa</span></a></li><li aria-hidden="true" class="drift-item ls"><a href="doubletree-agra/" draggable="false" tabindex="-1"><img src="assets/img/agra-lawn.webp" alt="The lawns at DoubleTree by Hilton, Agra" loading="lazy" draggable="false"><span class="drift-cap label">DoubleTree by Hilton, Agra</span></a></li><li aria-hidden="true" class="drift-item sq"><a href="astor-kolkata/" draggable="false" tabindex="-1"><img src="assets/img/kol-deck88.webp" alt="Deck 88 in the evening at The Astor Kolkata" loading="lazy" draggable="false"><span class="drift-cap label">The Astor Kolkata</span></a></li><li aria-hidden="true" class="drift-item ls"><a href="casa-vagator/" draggable="false" tabindex="-1"><img src="assets/img/vagator-pool2.webp" alt="The pool among the palms at Casa Vagator" loading="lazy" draggable="false"><span class="drift-cap label">Casa Vagator by The Astor</span></a></li><li aria-hidden="true" class="drift-item sq"><a href="casa-anjuna/" draggable="false" tabindex="-1"><img src="assets/img/anjuna-room.webp" alt="A four-poster room at Casa Anjuna" loading="lazy" draggable="false"><span class="drift-cap label">Casa Anjuna by The Astor</span></a></li><li aria-hidden="true" class="drift-item ls"><a href="astor-goa/" draggable="false" tabindex="-1"><img src="assets/img/goa-pool.webp" alt="The lap pool at The Astor Goa at dusk" loading="lazy" draggable="false"><span class="drift-cap label">The Astor Goa</span></a></li><li aria-hidden="true" class="drift-item sq"><a href="doubletree-agra/" draggable="false" tabindex="-1"><img src="assets/img/agra-pool.webp" alt="The outdoor pool at DoubleTree by Hilton, Agra" loading="lazy" draggable="false"><span class="drift-cap label">DoubleTree by Hilton, Agra</span></a></li></ul></div>
       <div class="drift-nav"><button type="button" class="arrow prev" aria-label="Previous photo"></button><button type="button" class="arrow next" aria-label="Next photo"></button></div>
     </section>
 
     <section class="hotels" id="hotels">
       <div class="sec-head rv">
         <div><p class="label">The hotels</p><h2 class="h2">Find Your <i>Stay</i></h2></div>
-        <div class="filters" role="tablist" aria-label="Filter hotels by city"></div>
+        <div class="filters" role="tablist" aria-label="Filter hotels by city"><button type="button" role="tab" data-city="All" aria-selected="true">All</button><button type="button" role="tab" data-city="Kolkata" aria-selected="false">Kolkata</button><button type="button" role="tab" data-city="Goa" aria-selected="false">Goa</button><button type="button" role="tab" data-city="Agra" aria-selected="false">Agra</button></div>
       </div>
-      <div class="rail" id="hotelRail"></div>
-      <div class="rail-nav"><button type="button" class="arrow prev" aria-label="Previous hotels"></button><button type="button" class="arrow next" aria-label="More hotels"></button></div>
+      <div class="rail" id="hotelRail"><article class="hcard"><a class="hcard-img" href="astor-kolkata/" aria-label="The Astor Kolkata"><img src="assets/img/kolkata-hero.webp" alt="The Astor Kolkata" loading="lazy"></a>
+    <p class="label">Shakespeare Sarani, Kolkata</p><h3 class="h3">The Astor Kolkata</h3><p>A heritage boutique landmark on Shakespeare Sarani since 1905, moments from Park Street.</p>
+    <div class="hcard-links"><a class="link" href="astor-kolkata/">Discover</a><a class="link" href="astor-kolkata/" data-book="astor-kolkata">Check rates</a></div></article><article class="hcard"><a class="hcard-img" href="astor-goa/" aria-label="The Astor Goa"><img src="assets/img/all-hero.webp" alt="The Astor Goa" loading="lazy"></a>
+    <p class="label">Candolim, Goa</p><h3 class="h3">The Astor Goa</h3><p>An all-suite boutique hotel, 900 metres from Sinquerim Beach.</p>
+    <div class="hcard-links"><a class="link" href="astor-goa/">Discover</a><a class="link" href="astor-goa/" data-book="astor-goa">Check rates</a></div></article><article class="hcard"><a class="hcard-img" href="casa-anjuna/" aria-label="Casa Anjuna by The Astor"><img src="assets/img/anjuna-gate.webp" alt="Casa Anjuna by The Astor" loading="lazy"></a>
+    <p class="label">Anjuna, Goa</p><h3 class="h3">Casa Anjuna by The Astor</h3><p>A Portuguese-inspired heritage hotel set in landscaped gardens, close to Anjuna Beach.</p>
+    <div class="hcard-links"><a class="link" href="casa-anjuna/">Discover</a><a class="link" href="casa-anjuna/" data-book="casa-anjuna">Check rates</a></div></article><article class="hcard"><a class="hcard-img" href="casa-vagator/" aria-label="Casa Vagator by The Astor"><img src="assets/img/vagator-hero.webp" alt="Casa Vagator by The Astor" loading="lazy"></a>
+    <p class="label">Vagator, Goa</p><h3 class="h3">Casa Vagator by The Astor</h3><p>A boutique coastal hotel above Ozran Beach, overlooking the Arabian Sea.</p>
+    <div class="hcard-links"><a class="link" href="casa-vagator/">Discover</a><a class="link" href="casa-vagator/" data-book="casa-vagator">Check rates</a></div></article><article class="hcard"><a class="hcard-img" href="doubletree-agra/" aria-label="DoubleTree by Hilton, Agra"><img src="assets/img/agra-hero.webp" alt="DoubleTree by Hilton, Agra" loading="lazy"></a>
+    <p class="label">Agra, Uttar Pradesh</p><h3 class="h3">DoubleTree by Hilton, Agra</h3><p>Minutes from the Taj Mahal, and among the few Agra hotels with views of the monument.</p>
+    <div class="hcard-links"><a class="link" href="doubletree-agra/">Discover</a><a class="link" href="doubletree-agra/" data-book="doubletree-agra">Check rates</a></div></article></div>
+      <div class="rail-nav"><button type="button" class="arrow prev" aria-label="Previous hotels" disabled=""></button><button type="button" class="arrow next" aria-label="More hotels"></button></div>
     </section>
 
     <section class="sec" id="destinations">
       <div class="sec-head center rv"><div><p class="label">Destinations</p><h2 class="h2">The Taj, the <i>Coast</i> and the City</h2></div></div>
-      <div class="splits" id="destSplits"></div>
+      <div class="splits" id="destSplits"><article class="split rv"><a class="split-img" href="astor-kolkata/" aria-label="Kolkata"><img src="assets/img/kol-facade.webp" alt="" loading="lazy"></a>
+  <div class="split-copy"><p class="label">Kolkata · One hotel</p><h3 class="h2">A Heritage <i>Landmark</i> Since 1905</h3><p>On Shakespeare Sarani, steps from Park Street, with kebabs, cocktails and the city’s underground nightlife under one roof.</p><a class="link" href="astor-kolkata/">Explore Kolkata</a></div></article><article class="split rv flip"><a class="split-img" href="goa/" aria-label="Goa"><img src="assets/img/vagator-sunset.webp" alt="" loading="lazy"></a>
+  <div class="split-copy"><p class="label">Goa · Three hotels</p><h3 class="h2">Three <i>Moods</i> of the Coast</h3><p>Fun in Vagator, laze in Anjuna, explore from Candolim. Three distinctive stays along the North Goa coast.</p><a class="link" href="goa/">Explore Goa</a></div></article><article class="split rv"><a class="split-img" href="doubletree-agra/" aria-label="Agra"><img src="assets/img/agra-hero.webp" alt="" loading="lazy"></a>
+  <div class="split-copy"><p class="label">Agra · One hotel</p><h3 class="h2">Minutes from the <i>Taj Mahal</i></h3><p>A stay within sight of the monument, with an outdoor pool, a relaxed bar, and a ballroom and lawns made for celebrations.</p><a class="link" href="doubletree-agra/">Explore Agra</a></div></article></div>
     </section>
 
     <section class="sec band tastes" id="experiences">
       <div class="sec-head rv"><div><p class="label">Dining</p><h2 class="h2">Signature <i>Tables</i> and Bars</h2></div>
         <p class="lede-r">Legendary Kolkata kebabs, a Goan bakery that sells out by evening, and cocktails by the pool.</p></div>
-      <div class="rail" id="tasteRail"></div>
-      <div class="rail-nav"><button type="button" class="arrow prev" aria-label="Previous"></button><button type="button" class="arrow next" aria-label="More"></button></div>
+      <div class="rail" id="tasteRail"><a class="tcard" href="astor-kolkata/#dine"><div class="tcard-img"><img src="assets/img/kol-deck88.webp" alt="Deck88" loading="lazy"></div><h3 class="h3">Deck88</h3><p class="label">Terrace café and bar · Kolkata</p></a><a class="tcard" href="astor-goa/#dine"><div class="tcard-img"><img src="assets/img/goa-deck88.webp" alt="Deck 88" loading="lazy"></div><h3 class="h3">Deck 88</h3><p class="label">All-day dining · Goa</p></a><a class="tcard" href="astor-goa/#dine"><div class="tcard-img"><img src="assets/img/goa-abc.webp" alt="Astor Baking Company" loading="lazy"></div><h3 class="h3">Astor Baking Company</h3><p class="label">Sourdough and coffee · Goa</p></a><a class="tcard" href="astor-kolkata/#dine"><div class="tcard-img"><img src="assets/img/kol-phoenix.webp" alt="Phoenix" loading="lazy"></div><h3 class="h3">Phoenix</h3><p class="label">Club and bar · Kolkata</p></a><a class="tcard" href="astor-goa/#dine"><div class="tcard-img"><img src="assets/img/goa-poolbar.webp" alt="Plush Pool Bar" loading="lazy"></div><h3 class="h3">Plush Pool Bar</h3><p class="label">Cocktails by the pool · Goa</p></a><a class="tcard" href="astor-kolkata/#dine"><div class="tcard-img"><img src="assets/img/kol-kebab.webp" alt="Kebab-e-Que" loading="lazy"></div><h3 class="h3">Kebab-e-Que</h3><p class="label">Three generations of kebabs · Kolkata</p></a></div>
+      <div class="rail-nav"><button type="button" class="arrow prev" aria-label="Previous" disabled=""></button><button type="button" class="arrow next" aria-label="More"></button></div>
     </section>
 
     <section class="sec story" id="story">
@@ -95,13 +116,12 @@
           <p>Since then, Archer has partnered with Hilton to launch DoubleTree by Hilton in Agra, and taken its flagship brand, The Astor, to Goa. Our aim is simple: to uphold the legacy of iconic properties, breathe new life into their stories, and curate moments that stay with you.</p>
         </div>
       </div>
-      <ol class="timeline" id="timeline"></ol>
+      <ol class="timeline" id="timeline"><li class="rv"><b>1905</b><span>A landmark is built on Shakespeare Sarani, Kolkata.</span></li><li class="rv"><b>1999</b><span>Archer’s journey begins with The Astor Kolkata.</span></li><li class="rv"><b>2012</b><span>A meticulous restoration preserves its heritage.</span></li><li class="rv"><b>Hilton</b><span>A partnership brings DoubleTree by Hilton to Agra.</span></li><li class="rv"><b>2023</b><span>The Astor Goa opens in Candolim, all suites.</span></li><li class="rv"><b>Today</b><span>Casa Anjuna and Casa Vagator join the family.</span></li></ol>
     </section>
   </main>
 </div>
 
 <!-- ───────────── HOTEL AND DESTINATION PAGES ───────────── -->
-<div id="property" hidden></div>
 
 <footer class="footer" id="contact">
   <div class="footer-top">
@@ -109,7 +129,7 @@
     <p>Boutique and heritage stays in Kolkata, Goa and Agra.<br><span class="label">An Archer Hospitality company</span></p>
   </div>
   <div class="footer-cols">
-    <div class="footer-dest"><h4 class="label">Destinations</h4><div id="footerDest"></div></div>
+    <div class="footer-dest"><h4 class="label">Destinations</h4><div id="footerDest"><div><h5>Kolkata</h5><ul><li><a href="astor-kolkata/">The Astor Kolkata</a></li></ul></div><div><h5>Goa</h5><ul><li><a href="astor-goa/">The Astor Goa</a></li><li><a href="casa-anjuna/">Casa Anjuna by The Astor</a></li><li><a href="casa-vagator/">Casa Vagator by The Astor</a></li></ul></div><div><h5>Agra</h5><ul><li><a href="doubletree-agra/">DoubleTree by Hilton, Agra</a></li></ul></div></div></div>
     <div>
       <h4 class="label">Reservations</h4>
       <ul>
@@ -141,5 +161,6 @@
 </footer>
 
 <script src="data.js"></script><script src="app.js"></script>
-</body>
-</html>
+
+
+</body></html>
